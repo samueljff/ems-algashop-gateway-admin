@@ -1,0 +1,29 @@
+spring:
+  data:
+    redis:
+      host: ${REDIS_HOST:algashop-redis}
+      password: ${REDIS_PASSWORD:algashop}
+      database: ${REDIS_DATABASE:3}
+  security:
+    oauth2:
+      resourceserver:
+        jwt:
+          issuer-uri: ${AUTH_SERVER_URL:http://auth.algashop.local:8081}
+eureka:
+  client:
+    serviceUrl:
+      defaultZone: ${EUREKA_URL:http://algashop-service-registry:8761/eureka}
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: ${ACTUATOR_ENDPOINTS:health}
+  endpoint:
+    gateway:
+      enabled: false
+
+logging:
+  level:
+    org.springframework.cloud.gateway: INFO
+    reactor.netty.http.client: INFO
