@@ -1,4 +1,3 @@
-##Rotas, filtros, timeouts, circuit breaker e porta.
 server.port: 9998
 
 spring:
@@ -21,9 +20,6 @@ spring:
                 backoff:
                   firstBackoff: 10ms
                   maxBackoff: 20ms
-          httpclient:
-            connect-timeout: 1000
-            response-timeout: 5000
           globalcors:
             add-to-simple-url-handler-mapping: true
             cors-configurations:
@@ -79,23 +75,20 @@ spring:
               predicates:
                 - Path=/api/v1/users/**
                 - Method=GET,POST,PUT,DELETE,OPTIONS
-  data:
-    redis:
-      port: 6379
 
 eureka:
   client:
     registerWithEureka: false
     fetchRegistry: true
+  instance:
+    instanceId: ${random.uuid}
+    prefer-ip-address: true
 
-resilience4j.circuitbreaker:
-  instances:
-    ordering-route-cb:
-      slidingWindowSize: 8
-      failureRateThreshold: 50
-      minimumNumberOfCalls: 5
-      permittedNumberOfCallsInHalfOpenState: 5
-      slidingWindowType: COUNT_BASED
-      waitDurationInOpenState: 10s
-      maxWaitDurationInHalfOpenState: 30s
-      registerHealthIndicator: true
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health, gateway, circuitbreakers
+  endpoint:
+    gateway:
+      enabled: true

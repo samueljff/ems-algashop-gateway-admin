@@ -1,38 +1,28 @@
 spring:
+  cloud:
+    gateway:
+      server:
+        webflux:
+          httpclient:
+            connect-timeout: ${GATEWAY_ADMIN_HTTPCLIENT_CONNECT_TIMEOUT}
+            response-timeout: ${GATEWAY_ADMIN_HTTPCLIENT_RESPONSE_TIMEOUT}
+          globalcors:
+            cors-configurations:
+              '[/**]':
+                allowedOrigins: ${GATEWAY_ADMIN_CORS_ALLOWED_ORIGIN}
   data:
     redis:
-      host: ${REDIS_HOST}
-      password: ${REDIS_PASSWORD}
-      database: ${REDIS_DATABASE:4}
+      host: ${GATEWAY_ADMIN_REDIS_HOST}
+      port: ${GATEWAY_ADMIN_REDIS_PORT}
+      password: ${GATEWAY_ADMIN_REDIS_PASSWORD}
+      database: ${GATEWAY_ADMIN_REDIS_DATABASE}
   security:
     oauth2:
       resourceserver:
         jwt:
           issuer-uri: ${AUTH_SERVER_URL}
-  cloud:
-    gateway:
-      server:
-        webflux:
-          globalcors:
-            cors-configurations:
-              '[/**]':
-                allowedOrigins: ${ADMIN_APP_URL}
 
 eureka:
   client:
     serviceUrl:
-      defaultZone: ${EUREKA_URL}
-
-management:
-  endpoints:
-    web:
-      exposure:
-        include: health
-  endpoint:
-    gateway:
-      enabled: false
-
-logging:
-  level:
-    root: INFO
-    org.springframework.cloud.gateway: INFO
+      defaultZone: ${SERVICE_REGISTRY_URL}/eureka
